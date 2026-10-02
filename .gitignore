@@ -1,0 +1,23 @@
+# Data and recordings never go in git
+data/*
+!data/.gitkeep
+*.mp4
+*.mov
+*.avi
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Model outputs
+runs/
+*.pt
+*.ckpt
+
+.DS_Store
+.env
