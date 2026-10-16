@@ -19,6 +19,9 @@ Can temporal human-pose information automatically classify correct and incorrect
 src/coach/
   preprocess.py   canonical joints, gap filling, normalization, features, resampling
   uiprmd.py       UI-PRMD Vicon loader and dataset builder
+  video.py        MediaPipe pose extraction from video
+  segment.py      repetition boundary proposals from hip height
+  webcam.py       labels.csv + pose files -> webcam dataset
   rules.py        rule-based baseline
   model.py        temporal convolutional network
   evaluate.py     leave-one-participant-out evaluation and metrics
@@ -27,12 +30,17 @@ scripts/
   inspect_uiprmd.py         dataset inventory and class balance report
   build_uiprmd_dataset.py   preprocessed deep squat dataset (.npz)
   run_baseline.py           leave-one-participant-out evaluation of the rule baseline
+  run_tcn.py                temporal model evaluation and paired comparison
+  extract_pose.py           video -> pose landmarks
+  segment_reps.py           proposed reps, labels.csv rows, review images
+  build_webcam_dataset.py   labelled webcam reps -> dataset (.npz)
 results/                    raw evaluation output (JSON)
 tests/                      pytest suite for preprocessing
 docs/
   data_notes.md       UI-PRMD findings, joint mapping, limitations
   results.md          results log, updated as each method is evaluated
   rubric.md           annotation criteria
+  webcam_workflow.md  record, extract, segment, label, build
   consent_form.md     volunteer consent form
   recruitment_message.md
 data/                 git-ignored; datasets and recordings stay local
