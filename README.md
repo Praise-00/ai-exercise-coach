@@ -17,14 +17,18 @@ Can temporal human-pose information automatically classify correct and incorrect
 
 ```
 src/coach/
-  preprocess.py   landmark normalization, resampling, angle trajectories
+  preprocess.py   canonical joints, gap filling, normalization, features, resampling
+  uiprmd.py       UI-PRMD Vicon loader and dataset builder
   rules.py        rule-based baseline
   model.py        temporal convolutional network
   evaluate.py     leave-one-participant-out evaluation and metrics
   app.py          Streamlit interface
 scripts/
-  inspect_uiprmd.py   dataset inventory and class balance report
+  inspect_uiprmd.py         dataset inventory and class balance report
+  build_uiprmd_dataset.py   preprocessed deep squat dataset (.npz)
+tests/                      pytest suite for preprocessing
 docs/
+  data_notes.md       UI-PRMD findings, joint mapping, limitations
   rubric.md           annotation criteria
   consent_form.md     volunteer consent form
   recruitment_message.md
@@ -41,8 +45,17 @@ pip install -r requirements.txt
 
 ## Data
 
-1. Download UI-PRMD from the University of Idaho (Vakanski et al., 2018) and unzip it under `data/ui-prmd/`.
+1. Download UI-PRMD (Vakanski et al., 2018): Segmented Movements and Incorrect Segmented Movements. The University of Idaho page may return 403; the OpenDataLab mirror (OpenDataLab/UI-PRMD) has the same files. Unzip under `data/ui-prmd/`.
 2. Run `python scripts/inspect_uiprmd.py data/ui-prmd` to get the file inventory, joint counts, and class balance.
+3. Run `python scripts/build_uiprmd_dataset.py data/ui-prmd data/processed/uiprmd_m01.npz` to build the preprocessed deep squat dataset (Vicon positions, 12 joints, 100 frames per rep, 8 feature trajectories).
+
+See `docs/data_notes.md` for what the dataset contains, why Vicon is used instead of Kinect, and the limitations.
+
+## Tests
+
+```
+pytest -q
+```
 
 Volunteer recordings go under `data/webcam/` using participant codes only (P01, P02, ...). Nothing in `data/` is committed.
 
