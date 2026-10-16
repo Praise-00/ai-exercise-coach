@@ -26,9 +26,12 @@ src/coach/
 scripts/
   inspect_uiprmd.py         dataset inventory and class balance report
   build_uiprmd_dataset.py   preprocessed deep squat dataset (.npz)
+  run_baseline.py           leave-one-participant-out evaluation of the rule baseline
+results/                    raw evaluation output (JSON)
 tests/                      pytest suite for preprocessing
 docs/
   data_notes.md       UI-PRMD findings, joint mapping, limitations
+  results.md          results log, updated as each method is evaluated
   rubric.md           annotation criteria
   consent_form.md     volunteer consent form
   recruitment_message.md
