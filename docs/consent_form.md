@@ -3,7 +3,7 @@
 **Project:** AI Exercise Coach (student course project)
 **Student:** Ogunrinde Gbolabo Praise, University of Regina
 **Contact:** ogunrindegbolabo@gmail.com
-**Course and instructor:** [course code], [instructor name]
+**Course and instructor:** ENSE 412: Machine Learning, Dr. Kin-Choong Yow
 
 ## What this is
 
@@ -25,12 +25,12 @@ This is light bodyweight exercise. Please do not take part if you have an injury
 - Videos are kept on a password-protected device and are not uploaded to public sites or to the project's code repository.
 - The videos, and the body-landmark coordinates extracted from them, are used only for this course project. A second reviewer may view a subset to check my labels.
 - Results are reported in aggregate. Your video or image will not appear in the report, presentation, or demo unless you tick the optional box below.
-- All videos and the code-to-name list will be deleted by **[deletion date, for example 30 days after final grades are posted]**.
+- All videos and the code-to-name list will be deleted by **15 days after final grades for ENSE 412 are posted**.
 
 ## Your choices
 
 - Taking part is voluntary. There is no payment and no effect on any course or relationship if you decline.
-- You can withdraw until **[withdrawal date]** by emailing me, and I will delete your recordings and data.
+- You can withdraw until **November 30, 2026** by emailing me, and I will delete your recordings and data.
 - The feedback the prototype gives is not medical, clinical, or injury-prevention advice.
 
 ## Consent
