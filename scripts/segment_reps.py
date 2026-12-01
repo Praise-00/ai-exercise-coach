@@ -113,7 +113,7 @@ def main():
         video = None if a.no_sheets else find_video(a.videos, clip)
         for k, (s, b, e) in enumerate(reps, 1):
             print(f"  rep {k}: frames {s}-{e} ({s / fps:.1f}s to {e / fps:.1f}s), bottom at {b}")
-            rows.append({"participant": participant, "view": view.lower(), "clip": clip,
+            rows.append({"participant": participant, "view": view.lower().split("-")[0], "clip": clip,
                          "rep": k, "start_frame": s, "end_frame": e})
             if video:
                 frames = [s, (s + b) // 2, b, (b + e) // 2, e]

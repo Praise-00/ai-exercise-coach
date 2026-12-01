@@ -33,6 +33,57 @@ def ensure_model(variant: str = "full", folder: Path = Path("models")) -> Path:
     return path
 
 
+def extract_legacy(video_path: Path, min_conf: float = 0.5, progress: bool = True,
+                   model_complexity: int = 1) -> dict:
+    """Same output as `extract`, using the legacy `mp.solutions.pose` API.
+
+    For MediaPipe versions up to 0.10.14, which bundle the BlazePose models in
+    the package, so no model download is needed.
+    """
+    import cv2
+    import mediapipe as mp
+
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise FileNotFoundError(f"Cannot open video {video_path}")
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    world, image, vis, det = [], [], [], []
+    with mp.solutions.pose.Pose(static_image_mode=False, model_complexity=model_complexity,
+                                min_detection_confidence=min_conf,
+                                min_tracking_confidence=min_conf) as pose:
+        i = 0
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            res = pose.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            if res.pose_landmarks:
+                im, wo = res.pose_landmarks.landmark, res.pose_world_landmarks.landmark
+                image.append([[p.x, p.y, p.z] for p in im])
+                world.append([[p.x, p.y, p.z] for p in wo])
+                vis.append([p.visibility for p in im])
+                det.append(True)
+            else:
+                image.append(np.full((33, 3), np.nan))
+                world.append(np.full((33, 3), np.nan))
+                vis.append(np.zeros(33))
+                det.append(False)
+            i += 1
+            if progress and i % 100 == 0:
+                print(f"  frame {i}/{n}")
+    cap.release()
+    return {
+        "world": np.asarray(world, dtype=np.float32),
+        "image": np.asarray(image, dtype=np.float32),
+        "visibility": np.asarray(vis, dtype=np.float32),
+        "detected": np.asarray(det, dtype=bool),
+        "fps": np.float32(fps), "width": np.int32(w), "height": np.int32(h),
+        "source": np.array(Path(video_path).name),
+    }
+
+
 def extract(video_path: Path, model_path: Path, min_conf: float = 0.5,
             progress: bool = True) -> dict:
     import cv2

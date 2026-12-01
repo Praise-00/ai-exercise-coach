@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from coach.video import ensure_model, extract  # noqa: E402
+from coach.video import ensure_model, extract, extract_legacy  # noqa: E402
 
 
 def main():
@@ -24,7 +24,9 @@ def main():
     ap.add_argument("--force", action="store_true", help="redo clips that already have a pose file")
     a = ap.parse_args()
 
-    model = ensure_model(a.model)
+    import mediapipe as mp
+    legacy = hasattr(mp, "solutions")   # MediaPipe <= 0.10.14 bundles the models
+    model = None if legacy else ensure_model(a.model)
     a.out.mkdir(parents=True, exist_ok=True)
     for v in a.videos:
         dest = a.out / f"{v.stem}.npz"
@@ -35,7 +37,7 @@ def main():
             print(f"{v.name}: name should look like P01_side; skipping")
             continue
         print(f"{v.name}: extracting ...")
-        d = extract(v, model)
+        d = extract_legacy(v) if legacy else extract(v, model)
         np.savez_compressed(dest, **d)
         det = d["detected"]
         print(f"  {len(det)} frames at {float(d['fps']):.1f} fps, person found in "
