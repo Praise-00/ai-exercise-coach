@@ -44,11 +44,14 @@ def extract_legacy(video_path: Path, min_conf: float = 0.5, progress: bool = Tru
     import mediapipe as mp
 
     cap = cv2.VideoCapture(str(video_path))
+    cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)   # apply phone rotation metadata
     if not cap.isOpened():
         raise FileNotFoundError(f"Cannot open video {video_path}")
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    if int(cap.get(cv2.CAP_PROP_ORIENTATION_META)) % 180 == 90:
+        w, h = h, w
     world, image, vis, det = [], [], [], []
     with mp.solutions.pose.Pose(static_image_mode=False, model_complexity=model_complexity,
                                 min_detection_confidence=min_conf,
@@ -91,11 +94,14 @@ def extract(video_path: Path, model_path: Path, min_conf: float = 0.5,
     from mediapipe.tasks.python import BaseOptions, vision
 
     cap = cv2.VideoCapture(str(video_path))
+    cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)   # apply phone rotation metadata
     if not cap.isOpened():
         raise FileNotFoundError(f"Cannot open video {video_path}")
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    if int(cap.get(cv2.CAP_PROP_ORIENTATION_META)) % 180 == 90:
+        w, h = h, w
 
     opts = vision.PoseLandmarkerOptions(
         base_options=BaseOptions(model_asset_path=str(model_path)),

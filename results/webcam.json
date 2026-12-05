@@ -1,0 +1,307 @@
+{
+ "n_reps": 16,
+ "rule_thresholds": {
+  "insufficient_depth": 83.71851806640625,
+  "excessive_lean": 52.297720527648934,
+  "knee_in": 0.0009424252668395627
+ },
+ "reps": [
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "1",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 87.0655746459961,
+   "max_trunk_lean": 28.619335174560547,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9918136596679688,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 87.07, limit 83.72)",
+    "knees moved inward (max knee in 0.27, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "2",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 72.2352294921875,
+   "max_trunk_lean": 33.33745193481445,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9942165017127991,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.06, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "3",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 87.39540100097656,
+   "max_trunk_lean": 32.057533264160156,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9979117512702942,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 87.40, limit 83.72)",
+    "knees moved inward (max knee in 0.07, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "4",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 77.17147827148438,
+   "max_trunk_lean": 31.776132583618164,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9956364631652832,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.06, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "5",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 80.41708374023438,
+   "max_trunk_lean": 32.08795166015625,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9975379109382629,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.10, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "6",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 85.23928833007812,
+   "max_trunk_lean": 26.579940795898438,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9971463084220886,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 85.24, limit 83.72)",
+    "knees moved inward (max knee in 0.04, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "7",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 91.87870788574219,
+   "max_trunk_lean": 28.78791046142578,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9979627728462219,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 91.88, limit 83.72)",
+    "knees moved inward (max knee in 0.09, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "8",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 90.07272338867188,
+   "max_trunk_lean": 32.951385498046875,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.998380184173584,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 90.07, limit 83.72)",
+    "knees moved inward (max knee in 0.10, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "9",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 88.62519836425781,
+   "max_trunk_lean": 36.95327377319336,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9829171299934387,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 88.63, limit 83.72)",
+    "knees moved inward (max knee in 0.08, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "10",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 85.9207763671875,
+   "max_trunk_lean": 38.90117645263672,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9954630732536316,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 85.92, limit 83.72)",
+    "knees moved inward (max knee in 0.11, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "11",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 93.58625793457031,
+   "max_trunk_lean": 29.3293514251709,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9982343316078186,
+   "rule_reasons": [
+    "did not squat deep enough (bottom knee angle 93.59, limit 83.72)",
+    "knees moved inward (max knee in 0.04, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "12",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 82.13964080810547,
+   "max_trunk_lean": 37.74504470825195,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9948356747627258,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.10, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "13",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 82.92188262939453,
+   "max_trunk_lean": 34.58635330200195,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9977021813392639,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.09, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P01",
+   "clip": "P01_side",
+   "rep": "14",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 73.2874984741211,
+   "max_trunk_lean": 37.20576858520508,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9991647601127625,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.06, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P03",
+   "clip": "P03_side",
+   "rep": "1",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 43.542991638183594,
+   "max_trunk_lean": 28.42218780517578,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9978654980659485,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.18, limit 0.00)"
+   ]
+  },
+  {
+   "participant": "P03",
+   "clip": "P03_side",
+   "rep": "2",
+   "view": "side",
+   "overall": "unlabelled",
+   "depth": "",
+   "lean": "",
+   "knee_in": "",
+   "bottom_knee_angle": 43.186248779296875,
+   "max_trunk_lean": 26.93425750732422,
+   "rules_tuned": 1,
+   "tcn_features_only": 1,
+   "tcn_features_only_prob": 0.9986739158630371,
+   "rule_reasons": [
+    "knees moved inward (max knee in 0.15, limit 0.00)"
+   ]
+  }
+ ],
+ "scores": {}
+}
