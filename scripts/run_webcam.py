@@ -98,6 +98,14 @@ def main():
             print(f"  {m:<18} macro F1 {s['macro_f1']:.3f}  accuracy {s['accuracy']:.3f}  "
                   f"recall correct/incorrect {s['correct']['recall']:.2f}/{s['incorrect']['recall']:.2f}  "
                   f"confusion {s['confusion']}")
+        views = np.array([r["view"] for r in info])
+        for vw in sorted(set(views)):
+            mm = lab & (views == vw)
+            for m, v in preds.items():
+                sc = metrics(y[mm], v[mm])
+                out["scores"][f"{vw}:{m}"] = sc
+                print(f"  [{vw}, {mm.sum()} reps, {y[mm].sum()} incorrect] {m:<18} macro F1 {sc['macro_f1']:.3f} "
+                      f"acc {sc['accuracy']:.3f} confusion {sc['confusion']}")
         for f in FAULTS:
             v = np.array([r[f] for r in info])
             m = np.isin(v, ["0", "1"])

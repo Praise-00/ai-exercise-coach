@@ -115,7 +115,8 @@ s += [P("1. Project summary", h1), P(
     f"ST-GCN. The tuned rules reached a mean per-participant macro F1 of {pp(rt):.2f}, the TCN on eight angle "
     f"features reached {tf_pp:.2f}{st_sum}. None of the differences is statistically significant with ten "
     "participants. The same pipeline was then run on smartphone videos of consenting volunteers processed with "
-    "MediaPipe Pose, which exposed a large gap between motion-capture and video-based measurements.", box)]
+    "MediaPipe Pose. Trained models did not transfer as whole classifiers, but the depth rule alone agreed with "
+    "the manual labels on 88% of side-view repetitions, which locates the problem in specific features.", box)]
 
 # ------------------------------------------------------------------ 2 problem
 s += [P("2. Description of the problem", h1),
@@ -293,47 +294,56 @@ s += bullets([
 s += [P("6.2 Phone videos: transfer from motion capture to video", h2)]
 if WC:
     reps = WC["reps"]
-    n = len(reps)
-    th = WC["rule_thresholds"]
-    med_k = float(np.median([r["bottom_knee_angle"] for r in reps]))
-    med_l = float(np.median([r["max_trunk_lean"] for r in reps]))
-    depth_fire = sum(any("deep enough" in x for x in r["rule_reasons"]) for r in reps)
-    lean_fire = sum(any("leaned" in x for x in r["rule_reasons"]) for r in reps)
-    knee_fire = sum(any("knees moved" in x for x in r["rule_reasons"]) for r in reps)
-    side_rule = sum(any(("deep enough" in x) or ("leaned" in x) for x in r["rule_reasons"]) for r in reps)
-    flagged = {m: sum(r[m] for r in reps) for m in ("rules_tuned", "tcn_features_only", "stgcn") if m in reps[0]}
-    names = {"rules_tuned": "the tuned rules", "tcn_features_only": "the TCN", "stgcn": "the ST-GCN"}
-    s += [P(f"The {n} side-view repetitions from P01 and P03 were passed through the same pipeline and "
-            "classified by models trained on all 200 UI-PRMD repetitions. Figure 4 places them on the same two "
-            "measures as Figure 2."),
+    sc = WC["scores"]
+    n_lab = sum(r["overall"] in ("correct", "incorrect") for r in reps)
+    n_unc = len(reps) - n_lab
+    side = [r for r in reps if r["view"] == "side" and r["overall"] in ("correct", "incorrect")]
+    front = [r for r in reps if r["view"] == "front" and r["overall"] in ("correct", "incorrect")]
+    s += [P(f"The volunteer clips gave {len(reps)} repetitions after manual correction of the automatic "
+            f"boundaries: {len(side)} labelled side-view repetitions ({sum(r['overall'] == 'incorrect' for r in side)} "
+            f"incorrect, all for insufficient depth), {len(front)} front-view repetitions (none with inward knee "
+            f"movement) and {n_unc} marked uncertain and excluded. Every model was trained on all 200 UI-PRMD "
+            "repetitions and applied unchanged."),
           fig("fig_webcam.png", 6.0 * inch, "<b>Figure 4.</b> Bottom knee angle against maximum trunk lean for "
-              "UI-PRMD repetitions and the phone-video repetitions (diamonds)."),
-          P(f"On these two measures the phone-video repetitions look plausible: median maximum trunk lean "
-            f"{med_l:.0f} degrees (UI-PRMD correct squats: 35) and median bottom knee angle {med_k:.0f} degrees "
-            "(UI-PRMD correct: 72). Yet " + ", ".join(f"{names[m]} flagged {v} of {n}" for m, v in flagged.items())
-            + " repetitions as incorrect. The rule explanations show why: the depth rule "
-            f"(limit {th['insufficient_depth']:.0f} degrees) fired on {depth_fire}, the lean rule on {lean_fire}, "
-            f"and the inward-knee rule on {knee_fire}. Inward knee movement is a sideways (frontal-plane) "
-            "measure, and from a side camera MediaPipe has to guess the left-right position of the hips and "
-            "knees, so this feature is not meaningful in side views. The rubric already assesses it only from "
-            "the front; applying only the depth and lean rules, as the rubric intends for side views, flags "
-            f"{side_rule} of {n}. The networks have no such separation and use all eight features, including "
-            "the unreliable ones, so they flag everything.")]
-    if WC_SCORED:
-        rows = [["Method", "Macro F1", "Accuracy", "Recall: correct / incorrect"]]
-        for m, sc in WC["scores"].items():
-            if m.startswith("rule_"):
-                continue
-            rows.append([m.replace("_", " "), f"{sc['macro_f1']:.2f}", f"{sc['accuracy']:.2f}",
-                         f"{sc['correct']['recall']:.2f} / {sc['incorrect']['recall']:.2f}"])
-        s.append(KeepTogether([P("<b>Table 2.</b> Models trained on UI-PRMD, tested on the labelled "
-                                 "phone-video repetitions.", cap),
-                               table(rows, [2.75 * inch, 1.0 * inch, 1.0 * inch, 1.95 * inch])]))
-    s += [P("The lesson is that a model trained on motion-capture data does not transfer to phone video "
-            "unchanged. Some features (knee angle, trunk lean) carry over reasonably, but others depend on "
-            "measurements a single side camera cannot make, and the Vicon pelvis-marker hip differs from "
-            "MediaPipe's estimated hip joint. Features must be chosen per camera view, and thresholds and models "
-            "recalibrated on video data. P03 also held a weight, which the UI-PRMD squats did not include.")]
+              "UI-PRMD repetitions and the phone-video repetitions (diamonds).")]
+    rows = [["Method", "Side view: accuracy", "Side view: macro F1", "Front view: accuracy"]]
+    for m, nm in (("rules_tuned", "Rules, tuned"), ("tcn_features_only", "TCN, 8 features"), ("stgcn", "ST-GCN")):
+        if f"side:{m}" in sc:
+            rows.append([nm, f"{sc['side:' + m]['accuracy']:.2f}", f"{sc['side:' + m]['macro_f1']:.2f}",
+                         f"{sc['front:' + m]['accuracy']:.2f}"])
+    s.append(KeepTogether([P("<b>Table 2.</b> Models trained on UI-PRMD, tested on the labelled phone-video "
+                             "repetitions (correct or incorrect overall).", cap),
+                           table(rows, [2.2 * inch, 1.5 * inch, 1.5 * inch, 1.5 * inch])]))
+    rd, rl, rk = sc["rule_depth"], sc["rule_lean"], sc["rule_knee_in"]
+    acc = lambda d: f"{d['accuracy'] * 100:.0f}%"  # noqa: E731
+    cnt = lambda d: sum(map(sum, d["confusion"]))  # noqa: E731
+    s.append(Spacer(1, 6))
+    s.append(KeepTogether([P("<b>Table 3.</b> Each rule checked against the label for its own fault.", cap),
+                           table([["Rule", "Repetitions", "Agreement with label", "Errors"],
+                                  ["Insufficient depth (side view)", str(cnt(rd)), acc(rd),
+                                   f"{rd['confusion'][1][0]} shallow reps missed, {rd['confusion'][0][1]} false alarms"],
+                                  ["Excessive lean (side view)", str(cnt(rl)), acc(rl),
+                                   "no lean faults were present, so only false alarms can be checked"],
+                                  ["Inward knee movement (front view)", str(cnt(rk)), acc(rk),
+                                   f"fired on all {cnt(rk)} reps, none of which had the fault"]],
+                                 [2.1 * inch, 0.9 * inch, 1.3 * inch, 2.4 * inch])]))
+    s += [Spacer(1, 6),
+          P("As whole classifiers, all three models fail on video: they call almost every repetition incorrect, "
+            "including all front-view repetitions, which had no faults. On the side view this happens to give 76% "
+            "accuracy only because most side-view repetitions really were incorrect; macro F1 is 0.43 and no "
+            "correct repetition is recognised. Table 3 shows where the failure comes from. The depth rule, which "
+            f"uses only the knee angle, agrees with the labels on {acc(rd)} of repetitions with no false alarms, "
+            "so knee angle transfers well from motion capture to video. The inward-knee rule fires on every "
+            "repetition. Its threshold was learned from Vicon's lateral knee and ankle skin markers, while "
+            "MediaPipe estimates joint centres, so the same quantity is offset between the two systems. Because "
+            "the rules combine faults with OR, this one miscalibrated feature makes every repetition "
+            "\"incorrect\", and the networks, which use the same features, fail in the same way."),
+          P("The labels have their own limits: one annotator, no second-rater agreement, and depth was judged "
+            "from the video with the skeleton overlay visible, which may bring the labels closer to the pose "
+            "estimate. P03 held a weight, which the UI-PRMD squats did not include. Even so, the pattern is clear: "
+            "features measured the same way by both systems (joint angles) transfer, and features that depend "
+            "on marker placement do not. Thresholds and models must be recalibrated on video data, feature by "
+            "feature, before the system can be used with a phone.")]
 else:
     s += [P("Phone-video results were not available when this report was built.")]
 
@@ -344,7 +354,9 @@ s += [P("7. Conclusion and future work", h1),
         "However, no learned model is significantly better than tuned angle rules with ten participants, and "
         "the rules have the advantage of explaining every decision. Feeding raw coordinates to the networks "
         "made them worse, not better, at this data size. The main obstacles are not the choice of architecture "
-        "but individual differences between people and the gap between motion-capture and video measurements."),
+        "but individual differences between people and the gap between motion-capture and video measurements. On "
+        "phone video, the knee-angle depth rule transferred well while the inward-knee measure did not, so "
+        "recalibration can be targeted at specific features rather than the whole system."),
       P("Future work, in order of expected value:")]
 s += bullets([
     "<b>Recalibrate for video.</b> Collect a larger labelled phone-video set (ideally ten or more people with "
