@@ -19,7 +19,9 @@
    "max_trunk_lean": 28.619335174560547,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9918136596679688,
+   "stgcn_prob": 0.9999997019767761,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 87.07, limit 83.72)",
     "knees moved inward (max knee in 0.27, limit 0.00)"
@@ -38,7 +40,9 @@
    "max_trunk_lean": 33.33745193481445,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9942165017127991,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.06, limit 0.00)"
    ]
@@ -56,7 +60,9 @@
    "max_trunk_lean": 32.057533264160156,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9979117512702942,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 87.40, limit 83.72)",
     "knees moved inward (max knee in 0.07, limit 0.00)"
@@ -75,7 +81,9 @@
    "max_trunk_lean": 31.776132583618164,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9956364631652832,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.06, limit 0.00)"
    ]
@@ -93,7 +101,9 @@
    "max_trunk_lean": 32.08795166015625,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9975379109382629,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.10, limit 0.00)"
    ]
@@ -111,7 +121,9 @@
    "max_trunk_lean": 26.579940795898438,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9971463084220886,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 85.24, limit 83.72)",
     "knees moved inward (max knee in 0.04, limit 0.00)"
@@ -130,7 +142,9 @@
    "max_trunk_lean": 28.78791046142578,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9979627728462219,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 91.88, limit 83.72)",
     "knees moved inward (max knee in 0.09, limit 0.00)"
@@ -149,7 +163,9 @@
    "max_trunk_lean": 32.951385498046875,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.998380184173584,
+   "stgcn_prob": 0.9999998211860657,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 90.07, limit 83.72)",
     "knees moved inward (max knee in 0.10, limit 0.00)"
@@ -168,7 +184,9 @@
    "max_trunk_lean": 36.95327377319336,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9829171299934387,
+   "stgcn_prob": 0.9999993443489075,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 88.63, limit 83.72)",
     "knees moved inward (max knee in 0.08, limit 0.00)"
@@ -187,7 +205,9 @@
    "max_trunk_lean": 38.90117645263672,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9954630732536316,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 85.92, limit 83.72)",
     "knees moved inward (max knee in 0.11, limit 0.00)"
@@ -206,7 +226,9 @@
    "max_trunk_lean": 29.3293514251709,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9982343316078186,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "did not squat deep enough (bottom knee angle 93.59, limit 83.72)",
     "knees moved inward (max knee in 0.04, limit 0.00)"
@@ -225,7 +247,9 @@
    "max_trunk_lean": 37.74504470825195,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9948356747627258,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.10, limit 0.00)"
    ]
@@ -243,7 +267,9 @@
    "max_trunk_lean": 34.58635330200195,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9977021813392639,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.09, limit 0.00)"
    ]
@@ -261,7 +287,9 @@
    "max_trunk_lean": 37.20576858520508,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9991647601127625,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.06, limit 0.00)"
    ]
@@ -279,7 +307,9 @@
    "max_trunk_lean": 28.42218780517578,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9978654980659485,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.18, limit 0.00)"
    ]
@@ -297,7 +327,9 @@
    "max_trunk_lean": 26.93425750732422,
    "rules_tuned": 1,
    "tcn_features_only": 1,
+   "stgcn": 1,
    "tcn_features_only_prob": 0.9986739158630371,
+   "stgcn_prob": 1.0,
    "rule_reasons": [
     "knees moved inward (max knee in 0.15, limit 0.00)"
    ]

@@ -36,6 +36,8 @@ def main():
                      lambda m, I: stgcn.predict(m, X[I[:, 0]]))
         r["epochs_per_fold"] = [m.epochs for m in r.pop("models")]
         runs.append(r)
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        (a.out.parent / (a.out.stem + "_partial.json")).write_text(json.dumps(runs, default=float))
         print(f"seed {seed}: pooled macro F1 {r['pooled']['macro_f1']:.3f}, "
               f"per participant {r['fold_macro_f1_mean']:.3f}  ({time.perf_counter() - t0:.0f} s)",
               flush=True)

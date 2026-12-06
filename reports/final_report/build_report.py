@@ -275,6 +275,7 @@ if ST:
         f"<b>ST-GCN</b> reached {st_pp:.2f}, better than the rules for {st_better_r} of 10 participants "
         f"(p = {st_vs_rules['wilcoxon_p']:.2f}) and better than the TCN for {st_better_t} of 10 "
         f"(p = {st_vs_tcn['wilcoxon_p']:.2f}). Its inner validation chose a median of {st_epochs} epochs. "
+        f"It was also the least stable method: pooled macro F1 ranged from {min(r['pooled']['macro_f1'] for r in ST['runs']):.2f} to {max(r['pooled']['macro_f1'] for r in ST['runs']):.2f} across its {st_seeds} seeds, so a single training run would give a misleading picture. "
         + ("Working directly on joint coordinates, it faces the same small-data problem as the TCN with "
            "coordinates, which supports the view that architecture matters less here than the amount of data."
            if st_pp < tf_pp else
@@ -309,7 +310,7 @@ if WC:
               "UI-PRMD repetitions and the phone-video repetitions (diamonds)."),
           P(f"On these two measures the phone-video repetitions look plausible: median maximum trunk lean "
             f"{med_l:.0f} degrees (UI-PRMD correct squats: 35) and median bottom knee angle {med_k:.0f} degrees "
-            "(UI-PRMD correct: 72). Yet " + " and ".join(f"{names[m]} flagged {v} of {n}" for m, v in flagged.items())
+            "(UI-PRMD correct: 72). Yet " + ", ".join(f"{names[m]} flagged {v} of {n}" for m, v in flagged.items())
             + " repetitions as incorrect. The rule explanations show why: the depth rule "
             f"(limit {th['insufficient_depth']:.0f} degrees) fired on {depth_fire}, the lean rule on {lean_fire}, "
             f"and the inward-knee rule on {knee_fire}. Inward knee movement is a sideways (frontal-plane) "
